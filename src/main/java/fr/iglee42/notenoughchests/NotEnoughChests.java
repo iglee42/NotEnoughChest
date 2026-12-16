@@ -162,7 +162,6 @@ public class NotEnoughChests {
         CREATIVE_MODE_TABS.register(modEventBus);
         PathConstant.init();
 
-
         MinecraftForge.EVENT_BUS.addListener(this::onServerStart);
         MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
 
@@ -289,13 +288,13 @@ public class NotEnoughChests {
     }
 
 
-    public static void generateData() {
+    public static synchronized void generateData() {
         if (!hasGenerated) {
             if (!ModLoader.isLoadingStateValid()) {
                 return;
             }
             if (FMLEnvironment.dist == Dist.CLIENT) {
-                RequestsUtils.downloadTextures();
+                RequestsUtils.downloadTextures(NECCommonConfig.waitForTextures);
                 ModelsGenerator.generate();
                 BlockStatesGenerator.generate();
                 LangsGenerator.generate();

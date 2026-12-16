@@ -100,22 +100,36 @@ public class RecipesGenerator {
                 FileWriter writer = new FileWriter(PathConstant.LOG_CHEST_RECIPE_PATH.toFile());
                 recipe = """
                         {
-                          "type": "minecraft:crafting_shaped",
-                          "pattern": [
-                            "###",
-                            "# #",
-                            "###"
-                          ],
-                          "key": {
-                            "#": {
-                              "item": "${modid}:${wood}_log"
+                          "type": "forge:conditional",
+                          "recipes": [
+                            {
+                              "conditions": [
+                                {
+                                  "type": "forge:item_exists",
+                                  "item": "${modid}:${wood}_log"
+                                }
+                              ],
+                              "recipe": {
+                                "type": "minecraft:crafting_shaped",
+                                "pattern": [
+                                  "###",
+                                  "# #",
+                                  "###"
+                                ],
+                                "key": {
+                                  "#": {
+                                    "item": "${modid}:${wood}_log"
+                                  }
+                                },
+                                "result": {
+                                  "item": "nec:${type}_chest",
+                                  "count": 4
+                                }
+                              }
                             }
-                          },
-                          "result": {
-                            "item": "nec:${type}_chest",
-                            "count": 4
-                          }
-                        }""";
+                          ]
+                        }
+                        """;
                 writer.write(recipe);
                 writer.close();
 

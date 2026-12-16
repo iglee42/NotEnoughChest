@@ -28,7 +28,6 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
-
 minecraft {
     // The mappings can be changed at any time and must be in the following format.
     // Channel:   Version:
@@ -158,26 +157,22 @@ repositories {
 }
 
 dependencies {
-    // Specify the version of Minecraft to use.
-    // Any artifact can be supplied so long as it has a "userdev" classifier artifact and is a compatible patcher artifact.
-    // The "userdev" classifier will be requested and setup by ForgeGradle.
-    // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
-    // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
+
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
 
-    implementation fg.deobf("curse.maven:biomes-o-plenty-220318:6025982")
-    implementation fg.deobf("curse.maven:terrablender-563928:5378180")
-    implementation fg.deobf("curse.maven:glitchcore-955399:5787839")
+    runtimeOnly fg.deobf("curse.maven:biomes-o-plenty-220318:6025982")
+    runtimeOnly fg.deobf("curse.maven:terrablender-563928:5378180")
+    runtimeOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
 
-    implementation fg.deobf("curse.maven:regions-unexplored-659110:5558225")
+    runtimeOnly fg.deobf("curse.maven:regions-unexplored-659110:5558225")
 
-    implementation fg.deobf("curse.maven:integrated-dynamics-236307:4791813")
-    implementation fg.deobf("curse.maven:common-capabilities-247007:4620480")
-    implementation fg.deobf("curse.maven:cyclops-core-232758:4808715")
+    runtimeOnly fg.deobf("curse.maven:integrated-dynamics-236307:4791813")
+    runtimeOnly fg.deobf("curse.maven:common-capabilities-247007:4620480")
+    runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:4808715")
 
-    implementation fg.deobf("curse.maven:opolis-utilities-649644:5318157")
-    implementation fg.deobf("curse.maven:caveopolis-mod-639186:5394585")
+    runtimeOnly fg.deobf("curse.maven:opolis-utilities-649644:5318157")
+    runtimeOnly fg.deobf("curse.maven:caveopolis-mod-639186:5394585")
 
     //implementation fg.deobf("curse.maven:chipped-456956:4634856")
     //implementation fg.deobf("curse.maven:resourceful-lib-570073:4741196")
@@ -185,8 +180,7 @@ dependencies {
 
     //implementation fg.deobf("curse.maven:pokecube-aoi-285121:5133485")
 
-    implementation fg.deobf("curse.maven:jei-238222:4712868")
-
+    runtimeOnly fg.deobf("curse.maven:jei-238222:4712868")
 
     implementation fg.deobf("fr.iglee42:IgleeLib:${minecraft_version}-${lib_version}")
 
